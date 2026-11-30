@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   BookOpen, Sprout, HeartHandshake, Star, GraduationCap, Phone, Mail, MapPin,
-  Instagram, MessageCircle, Menu, X, ArrowRight,
+  Instagram, MessageCircle, Menu, X, ArrowRight, Clock, Sun, Moon,
 } from "lucide-react";
 import logo from "@/assets/cesj-logo.png";
 import hero from "@/assets/hero-classroom.jpg";
@@ -11,6 +11,8 @@ import fundamental from "@/assets/fundamental.jpg";
 import gProject from "@/assets/gallery-project.jpg";
 import gArt from "@/assets/gallery-art.jpg";
 import uniforme from "@/assets/uniforme.jpg";
+import videoMatricula from "@/assets/videos/cesj-matricula-aberta.mp4.asset.json";
+import videoPoster from "@/assets/videos/cesj-matricula-aberta-poster.jpg.asset.json";
 
 // Dados editáveis da escola
 const SCHOOL = {
@@ -22,6 +24,11 @@ const SCHOOL = {
   address: "Rua Boa Noite, 149, Montese, Fortaleza – CE",
   instagram: "@centroeduc.saojose",
   instagramUrl: "https://www.instagram.com/centroeduc.saojose/",
+  hours: {
+    days: "Segunda a sexta",
+    morning: "7h às 11h",
+    afternoon: "13h às 17h",
+  },
 };
 const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent("Rua Boa Noite, 149, Montese, Fortaleza - CE")}&output=embed`;
 const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Rua Boa Noite, 149, Montese, Fortaleza - CE")}`;
@@ -30,7 +37,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Centro Educacional São José | Escola no Montese, Fortaleza" },
-      { name: "description", content: "Há mais de 50 anos construindo caminhos de aprendizagem. Educação Infantil e Ensino Fundamental em Fortaleza – CE. Fale conosco sobre matrículas." },
+      { name: "description", content: "Há mais de 50 anos construindo caminhos de aprendizagem. Educação Infantil e Ensino Fundamental em Fortaleza – CE. Segunda a sexta, manhã 7h às 11h e tarde 13h às 17h. Fale conosco sobre matrículas." },
       { property: "og:title", content: "Centro Educacional São José" },
       { property: "og:description", content: "Educação que transforma, valores que acompanham para toda a vida." },
       { property: "og:type", content: "website" },
@@ -42,7 +49,8 @@ export const Route = createFileRoute("/")({
 
 const NAV = [
   ["Sobre", "#sobre"], ["Ensino", "#ensino"], ["Proposta", "#proposta"],
-  ["Galeria", "#galeria"], ["Matrículas", "#matriculas"], ["Contato", "#contato"],
+  ["Galeria", "#galeria"], ["Vídeos", "#videos"], ["Matrículas", "#matriculas"],
+  ["Horários", "#horarios"], ["Contato", "#contato"],
 ] as const;
 
 function useReveal() {
@@ -88,11 +96,11 @@ function Index() {
               <span className="block truncate font-display text-lg font-bold">São José</span>
             </span>
           </a>
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-4 lg:flex xl:gap-7">
             {NAV.map(([l, h]) => (
-              <a key={h} href={h} className={`text-sm font-semibold transition-colors hover:text-gold ${scrolled ? "text-navy" : "text-primary-foreground"}`}>{l}</a>
+              <a key={h} href={h} className={`text-[13px] font-semibold transition-colors hover:text-gold xl:text-sm ${scrolled ? "text-navy" : "text-primary-foreground"}`}>{l}</a>
             ))}
-            <a href={SCHOOL.whatsapp} target="_blank" rel="noreferrer" className={`${btnGold} py-2.5`}>Matrículas</a>
+            <a href={SCHOOL.whatsapp} target="_blank" rel="noreferrer" className={`${btnGold} hidden px-5 py-2.5 xl:inline-flex`}>Matrículas</a>
           </nav>
           <button aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen(!open)} className={`rounded-full p-2 lg:hidden ${scrolled || open ? "text-navy" : "text-primary-foreground"}`}>
             {open ? <X /> : <Menu />}
@@ -236,6 +244,37 @@ function Index() {
         </div>
       </section>
 
+      {/* Vídeos */}
+      <section id="videos" className="scroll-mt-24 py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-[1fr_auto]">
+          <div className="reveal">
+            <Eyebrow>Vídeos</Eyebrow>
+            <h2 className="font-display text-3xl font-bold text-navy sm:text-4xl">Matrículas abertas no CESJ</h2>
+            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+              Veja o recado da nossa escola: um pouco do nosso jeito de ensinar, de acolher e de acompanhar cada família.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#contato" className={btnPrimary}>FALE CONOSCO <ArrowRight className="h-4 w-4" /></a>
+              <a href={SCHOOL.instagramUrl} target="_blank" rel="noreferrer" className={`${btn} border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground`}><Instagram className="h-4 w-4" />VER MAIS NO INSTAGRAM</a>
+            </div>
+          </div>
+          <div className="reveal mx-auto">
+            <div className="rounded-[2.2rem] border-[10px] border-navy bg-navy p-1 shadow-soft">
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={videoPoster.url}
+                src={videoMatricula.url}
+                aria-label="Vídeo do Centro Educacional São José: matrículas abertas"
+                className="aspect-[9/16] w-[250px] rounded-[1.7rem] bg-navy object-cover sm:w-[290px]"
+              />
+            </div>
+            <p className="mt-4 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">Duração: 39 segundos</p>
+          </div>
+        </div>
+      </section>
+
       {/* Uniforme */}
       <section id="uniforme" className="scroll-mt-24 bg-secondary py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 md:grid-cols-2">
@@ -264,6 +303,32 @@ function Index() {
         </div>
       </section>
 
+      {/* Horários */}
+      <section id="horarios" className="scroll-mt-24 bg-secondary py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6">
+          <div className="reveal text-center">
+            <Eyebrow>Horários</Eyebrow>
+            <h2 className="font-display text-3xl font-bold text-navy sm:text-4xl">Horários de funcionamento</h2>
+            <p className="mt-3 font-semibold text-primary">{SCHOOL.hours.days}</p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {[
+              { i: Sun, t: "Manhã", h: SCHOOL.hours.morning },
+              { i: Moon, t: "Tarde", h: SCHOOL.hours.afternoon },
+            ].map(({ i: Icon, t, h }) => (
+              <div key={t} className="reveal flex items-center gap-5 rounded-3xl bg-card p-6 shadow-soft sm:p-8">
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gold/25 text-primary"><Icon className="h-7 w-7" /></span>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t}</p>
+                  <p className="font-display text-2xl font-bold text-navy sm:text-3xl">{h}</p>
+                  <p className="text-sm font-semibold text-primary">{SCHOOL.hours.days}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contato */}
       <section id="contato" className="scroll-mt-24 pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
@@ -284,6 +349,13 @@ function Index() {
                   <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">{l}</span><span className="block break-words font-semibold text-navy">{v}</span></span>
                 </a>
               ))}
+              <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><Clock className="h-5 w-5" /></span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">Horários · {SCHOOL.hours.days}</span>
+                  <span className="block font-semibold text-navy">Manhã {SCHOOL.hours.morning} · Tarde {SCHOOL.hours.afternoon}</span>
+                </span>
+              </div>
               <div className="grid gap-3 pt-2 sm:grid-cols-3">
                 <a href={SCHOOL.whatsapp} target="_blank" rel="noreferrer" className={btnGold}><MessageCircle className="h-4 w-4" />WhatsApp</a>
                 <a href={SCHOOL.phoneHref} className={btnPrimary}><Phone className="h-4 w-4" />Ligar</a>
@@ -320,6 +392,7 @@ function Index() {
             <li><a href={`mailto:${SCHOOL.email}`} className="flex gap-2 break-all hover:text-gold"><Mail className="h-4 w-4 shrink-0" />{SCHOOL.email}</a></li>
             <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0" />{SCHOOL.address}</li>
             <li><a href={SCHOOL.instagramUrl} target="_blank" rel="noreferrer" className="flex gap-2 hover:text-gold"><Instagram className="h-4 w-4 shrink-0" />{SCHOOL.instagram}</a></li>
+            <li className="flex gap-2"><Clock className="h-4 w-4 shrink-0" />{SCHOOL.hours.days} · Manhã {SCHOOL.hours.morning} · Tarde {SCHOOL.hours.afternoon}</li>
           </ul>
           <nav className="grid grid-cols-2 gap-2 text-sm text-primary-foreground/80">
             {NAV.map(([l, h]) => <a key={h} href={h} className="hover:text-gold">{l}</a>)}
