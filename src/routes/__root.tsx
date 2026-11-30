@@ -14,6 +14,16 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
+  const router = useRouter();
+  const pathname = router.state.location.pathname;
+
+  useEffect(() => {
+    // /index is a stale address for the home page: send it home instead of showing a 404.
+    if (/^\/index\/?$/.test(pathname)) {
+      router.navigate({ to: "/", replace: true });
+    }
+  }, [pathname, router]);
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">

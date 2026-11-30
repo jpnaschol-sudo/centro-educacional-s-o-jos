@@ -110,7 +110,7 @@ function Index() {
 
       {/* Início */}
       <section id="inicio" className="relative flex min-h-[100svh] items-center overflow-hidden">
-        <img src={hero} alt="Crianças em atividade educativa em sala de aula" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={hero} alt="Alunos do CESJ com a farda da escola em sala de aula" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero" />
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pb-16 pt-28 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:pt-24">
           <div className="text-primary-foreground">
@@ -136,10 +136,10 @@ function Index() {
       </section>
 
       {/* Sobre */}
-      <section id="sobre" className="relative py-20 sm:py-28">
+      <section id="sobre" className="relative scroll-mt-24 py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-6 lg:grid-cols-2">
           <div className="reveal relative">
-            <img src={fundamental} alt="Sala de aula do Centro Educacional São José (foto ilustrativa)" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
+            <img src={fundamental} alt="Alunos do Centro Educacional São José com a farda da escola" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
             <div className="absolute -bottom-8 -right-3 flex items-center gap-3 rounded-2xl bg-card p-4 pr-6 shadow-soft sm:-right-8">
               <img src={logo} alt="" className="h-14 w-14" loading="lazy" />
               <div><p className="font-display text-3xl font-bold text-primary">+50</p><p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">anos de história</p></div>
@@ -152,15 +152,15 @@ function Index() {
               Há mais de cinco décadas, o Centro Educacional São José dedica-se à educação, ao desenvolvimento e à formação de crianças, valorizando o aprendizado, o respeito e a construção de conhecimentos.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-4">
-              <img src={infantil} alt="Ambiente escolar (foto ilustrativa)" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
-              <img src={gArt} alt="Atividade escolar (foto ilustrativa)" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+              <img src={infantil} alt="Crianças da Educação Infantil com a farda da escola" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+              <img src={gArt} alt="Aula de artes com alunos usando a farda" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Ensino */}
-      <section id="ensino" className="bg-secondary py-20 sm:py-28">
+      <section id="ensino" className="scroll-mt-24 bg-secondary py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="reveal mx-auto max-w-2xl text-center">
             <Eyebrow>Ensino</Eyebrow>
@@ -173,7 +173,7 @@ function Index() {
               { t: "Ensino Fundamental", img: fundamental, d: "Uma etapa de construção de conhecimentos, autonomia e valores, preparando cada aluno para novos desafios." },
             ].map((c) => (
               <article key={c.t} className="reveal group overflow-hidden rounded-3xl bg-card shadow-soft">
-                <div className="overflow-hidden"><img src={c.img} alt={`${c.t} (foto ilustrativa)`} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+                <div className="overflow-hidden"><img src={c.img} alt={c.t} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
                 <div className="p-7 sm:p-8">
                   <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/25 text-primary"><GraduationCap /></div>
                   <h3 className="font-display text-2xl font-bold text-navy">{c.t}</h3>
@@ -187,7 +187,7 @@ function Index() {
       </section>
 
       {/* Proposta */}
-      <section id="proposta" className="relative overflow-hidden bg-navy py-20 text-primary-foreground sm:py-28">
+      <section id="proposta" className="relative scroll-mt-24 overflow-hidden bg-navy py-20 text-primary-foreground sm:py-28">
         <img src={logo} alt="" aria-hidden className="pointer-events-none absolute -right-24 -top-24 w-80 opacity-[0.07] sm:w-[28rem]" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <div className="reveal max-w-2xl">
@@ -213,11 +213,11 @@ function Index() {
       </section>
 
       {/* Galeria */}
-      <section id="galeria" className="py-20 sm:py-28">
+      <section id="galeria" className="scroll-mt-24 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="reveal flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div><Eyebrow>Galeria</Eyebrow><h2 className="font-display text-3xl font-bold text-navy sm:text-4xl">Nosso dia a dia</h2></div>
-            <p className="max-w-sm text-sm text-muted-foreground">Imagens ilustrativas — em breve, fotos reais da nossa escola.</p>
+            <p className="max-w-sm text-sm text-muted-foreground">Um pouco do nosso dia a dia, com os alunos usando a farda do CESJ.</p>
           </div>
           <div className="mt-12 grid auto-rows-[160px] grid-cols-2 gap-4 sm:auto-rows-[220px] md:grid-cols-4">
             {[
@@ -228,7 +228,7 @@ function Index() {
               { s: fundamental, a: "Momento de leitura", c: "" },
             ].map((g) => (
               <figure key={g.a} className={`reveal group relative overflow-hidden rounded-3xl ${g.c}`}>
-                <img src={g.s} alt={`${g.a} (foto ilustrativa)`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <img src={g.s} alt={g.a} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy/80 to-transparent p-4 text-sm font-semibold text-primary-foreground">{g.a}</figcaption>
               </figure>
             ))}
@@ -237,7 +237,7 @@ function Index() {
       </section>
 
       {/* Uniforme */}
-      <section id="uniforme" className="bg-secondary py-20 sm:py-24">
+      <section id="uniforme" className="scroll-mt-24 bg-secondary py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 md:grid-cols-2">
           <img src={uniforme} alt="Farda do Centro Educacional São José: camiseta branca com gola redonda e mangas com linha azul" loading="lazy" className="reveal w-full rounded-3xl shadow-soft" />
           <div className="reveal">
@@ -249,7 +249,7 @@ function Index() {
       </section>
 
       {/* Matrículas */}
-      <section id="matriculas" className="px-5 py-20 sm:px-6 sm:py-28">
+      <section id="matriculas" className="scroll-mt-24 px-5 py-20 sm:px-6 sm:py-28">
         <div className="reveal relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-primary px-6 py-14 text-primary-foreground shadow-soft sm:px-14">
           <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-gold/25 blur-3xl" />
           <div className="relative grid items-center gap-10 md:grid-cols-[1fr_auto]">
@@ -265,7 +265,7 @@ function Index() {
       </section>
 
       {/* Contato */}
-      <section id="contato" className="pb-20 sm:pb-28">
+      <section id="contato" className="scroll-mt-24 pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="reveal mx-auto max-w-2xl text-center">
             <Eyebrow>Contato</Eyebrow>
