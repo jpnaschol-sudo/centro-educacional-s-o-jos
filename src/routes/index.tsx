@@ -8,8 +8,6 @@ import logo from "@/assets/cesj-logo.png";
 import hero from "@/assets/hero-classroom.jpg";
 import infantil from "@/assets/infantil.jpg";
 import fundamental from "@/assets/fundamental.jpg";
-import gProject from "@/assets/gallery-project.jpg";
-import gArt from "@/assets/gallery-art.jpg";
 import uniforme from "@/assets/uniforme.jpg";
 import videoMatricula from "@/assets/videos/cesj-matricula-aberta.mp4.asset.json";
 import videoPoster from "@/assets/videos/cesj-matricula-aberta-poster.jpg.asset.json";
@@ -159,9 +157,8 @@ function Index() {
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
               Há mais de cinco décadas, o Centro Educacional São José dedica-se à educação, ao desenvolvimento e à formação de crianças, valorizando o aprendizado, o respeito e a construção de conhecimentos.
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-4">
-              <img src={infantil} alt="Crianças da Educação Infantil com a farda da escola" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
-              <img src={gArt} alt="Aula de artes com alunos usando a farda" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+            <div className="mt-8">
+              <img src={infantil} alt="Crianças da Educação Infantil com a farda da escola" loading="lazy" className="aspect-[16/9] w-full rounded-2xl object-cover" />
             </div>
           </div>
         </div>
@@ -227,13 +224,11 @@ function Index() {
             <div><Eyebrow>Galeria</Eyebrow><h2 className="font-display text-3xl font-bold text-navy sm:text-4xl">Nosso dia a dia</h2></div>
             <p className="max-w-sm text-sm text-muted-foreground">Um pouco do nosso dia a dia, com os alunos usando a farda do CESJ.</p>
           </div>
-          <div className="mt-12 grid auto-rows-[160px] grid-cols-2 gap-4 sm:auto-rows-[220px] md:grid-cols-4">
+          <div className="mt-12 grid auto-rows-[160px] grid-cols-2 gap-4 sm:auto-rows-[220px] md:grid-cols-3">
             {[
-              { s: hero, a: "Atividade em sala de aula", c: "col-span-2 row-span-2" },
-              { s: gProject, a: "Projeto de ciências", c: "" },
-              { s: gArt, a: "Aula de artes", c: "" },
+              { s: hero, a: "Sala de aula", c: "col-span-2 row-span-2" },
               { s: infantil, a: "Educação Infantil", c: "" },
-              { s: fundamental, a: "Momento de leitura", c: "" },
+              { s: fundamental, a: "Ensino Fundamental", c: "" },
             ].map((g) => (
               <figure key={g.a} className={`reveal group relative overflow-hidden rounded-3xl ${g.c}`}>
                 <img src={g.s} alt={g.a} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />

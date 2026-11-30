@@ -6,4 +6,4 @@
 - [x] Títulos das seções não ficam escondidos sob a barra do menu
 - [x] Horários no site: manhã 7h às 11h e tarde 13h às 17h, segunda a sexta
 - [x] Vídeo enviado pela escola publicado no site (sem usar a foto da captura de tela)
-- [ ] Aguardando resposta: o que são "esses negócios de trabalho" que ainda devem sair do site
+- [x] Tirar as fotos de atividades (aula de artes, projeto de ciências) da galeria e da seção Sobre
